@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A library catalog plus a set of index cards for one specific 152-node n8n automation.">
+  <meta name="theme-color" content="#f3f0e7">
+  <title>Sedulous SubAuto Cartographer</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/content.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#catalog">Skip to the catalog</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Sedulous SubAuto Cartographer home">
+      <span class="wordmark-index" aria-hidden="true">S/SC</span>
+      <span>Sedulous SubAuto Cartographer</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="#method">Method</a>
+      <a href="#catalog">Catalog</a>
+      <a href="#evidence">Cold-run proof</a>
+    </nav>
+    <a class="repo-link repo-link--header" href="https://github.com/DooceyBoy/sedulous-subauto-cartographer" target="_blank" rel="noreferrer">
+      Source repository <span aria-hidden="true">↗</span>
+    </a>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Foundation community competition · Week 11 · The Cartographer</p>
+        <h1 id="hero-title">Ask one question.<br>Open one card.<br><em>Stop.</em></h1>
+        <p class="hero-lede">A system map for one real, live territory: <code>Sedulous SubAuto</code>, a 152-node n8n automation that turns an inbound email from a subcontracted worker into a validated, filed timesheet record.</p>
+        <p class="hero-definition"><strong>n8n</strong> is software for building automations. A <strong>node</strong> is one step inside one. This map keeps a reader from having to open all 152 steps to answer one question.</p>
+        <div class="hero-actions">
+          <a class="button button--primary" href="#catalog">Try the two-hop catalog</a>
+          <a class="button button--text" href="https://github.com/DooceyBoy/sedulous-subauto-cartographer/blob/master/README.md" target="_blank" rel="noreferrer">Read the source <span aria-hidden="true">↗</span></a>
+        </div>
+        <dl class="facts" aria-label="Map facts">
+          <div><dt>Territory</dt><dd>1 live automation</dd></div>
+          <div><dt>Map</dt><dd>5 sections</dd></div>
+          <div><dt>Coverage</dt><dd>152 nodes</dd></div>
+        </dl>
+      </div>
+
+      <article class="ghost-proof" aria-labelledby="ghost-title">
+        <header class="ghost-proof__header">
+          <div>
+            <p class="proof-kicker">Headline proof · Ghost card</p>
+            <h2 id="ghost-title">Found, not staged.</h2>
+          </div>
+          <span class="finding-stamp">LIVE</span>
+        </header>
+        <p class="ghost-answer">“Yes, it's actually live right now.”</p>
+        <div class="ghost-contrast" id="ghost-fields" aria-live="polite"></div>
+        <footer class="source-footer">
+          <span>The labels said disabled. The real settings said otherwise.</span>
+          <a id="ghost-source" href="https://github.com/DooceyBoy/sedulous-subauto-cartographer/blob/master/examples.md#ghost-card-the-disabled-label" target="_blank" rel="noreferrer">Open the real Ghost card <span aria-hidden="true">↗</span></a>
+        </footer>
+      </article>
+    </section>
+
+    <section class="method section-wrap" id="method" aria-labelledby="method-title">
+      <div class="section-intro">
+        <p class="eyebrow">The one rule</p>
+        <h2 id="method-title">A route to an answer,<br>not a tour of the system.</h2>
+        <p>Load the catalog in <code>examples.md</code> first. Then load exactly one card. Never the whole workflow export, never every card at once.</p>
+      </div>
+      <ol class="route" aria-label="Two-hop answer route">
+        <li>
+          <span class="route-number">01</span>
+          <div><strong>Ask</strong><p>“What is X?” or “What happens if I touch X?”</p></div>
+        </li>
+        <li>
+          <span class="route-number">02</span>
+          <div><strong>Catalog</strong><p>Pick one of five section doors.</p></div>
+        </li>
+        <li>
+          <span class="route-number">03</span>
+          <div><strong>Card</strong><p>Open at most one relevant card.</p></div>
+        </li>
+        <li class="route-stop">
+          <span class="route-number">■</span>
+          <div><strong>Stop</strong><p>No full walkthrough. No dump of everything.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="catalog section-wrap" id="catalog" aria-labelledby="catalog-title">
+      <div class="catalog-heading">
+        <div>
+          <p class="eyebrow">Interactive map · Two hops</p>
+          <h2 id="catalog-title">Choose one door.</h2>
+        </div>
+        <p>Five sections, matching the workflow's own top-level grouping. Pick one section below; only the card or cards tied to that section will open.</p>
+      </div>
+
+      <div class="hop-label">
+        <span>Hop 01</span>
+        <strong>Catalog</strong>
+        <small>Choose a section</small>
+      </div>
+      <div class="section-tabs" id="section-tabs" role="tablist" aria-label="System map sections"></div>
+
+      <div class="catalog-workspace">
+        <aside class="selected-section" aria-labelledby="selected-section-title">
+          <div class="hop-label hop-label--inside">
+            <span>Selected</span>
+            <strong id="selected-section-number">00</strong>
+          </div>
+          <h3 id="selected-section-title">Safety and Status</h3>
+          <p id="selected-section-description"></p>
+          <p class="visibility-note" id="visibility-note"></p>
+          <a class="inline-source" id="catalog-source" href="https://github.com/DooceyBoy/sedulous-subauto-cartographer/blob/master/examples.md#the-catalog" target="_blank" rel="noreferrer">Check the catalog source <span aria-hidden="true">↗</span></a>
+        </aside>
+
+        <section class="card-stage" id="section-panel" role="tabpanel" aria-labelledby="section-tab-00" tabindex="0">
+          <div class="hop-label hop-label--inside">
+            <span>Hop 02</span>
+            <strong>Card</strong>
+            <small>Read the answer, then stop</small>
+          </div>
+          <div class="card-list" id="card-list"></div>
+        </section>
+      </div>
+      <p class="sr-only" id="catalog-announcement" aria-live="polite"></p>
+    </section>
+
+    <section class="evidence section-wrap" id="evidence" aria-labelledby="evidence-title">
+      <div class="evidence-heading">
+        <div>
+          <p class="eyebrow">Raw cold-run receipt</p>
+          <h2 id="evidence-title">The folder answered this<br>without the live system.</h2>
+        </div>
+        <p>What follows is the complete first question and answer from the public cold-run transcript. The session had only the project files and no access to the real n8n workflow.</p>
+      </div>
+      <article class="transcript">
+        <header class="transcript__header">
+          <span>Question 01 / Session 01</span>
+          <span>Raw · unedited</span>
+        </header>
+        <div class="transcript__question">
+          <span>Reader asks</span>
+          <h3 id="transcript-question"></h3>
+        </div>
+        <div class="transcript__answer" id="transcript-answer"></div>
+        <footer class="source-footer source-footer--light">
+          <span>One question. One Ghost card. Then a stop.</span>
+          <a id="transcript-source" href="https://github.com/DooceyBoy/sedulous-subauto-cartographer/blob/master/receipts/cold-run-transcript.md#question-1-is-the-automation-actually-live-right-now" target="_blank" rel="noreferrer">Read the raw transcript <span aria-hidden="true">↗</span></a>
+        </footer>
+      </article>
+    </section>
+
+    <section class="boundary section-wrap" aria-labelledby="boundary-title">
+      <div>
+        <p class="eyebrow">Structural boundary</p>
+        <h2 id="boundary-title">A map, not a walkthrough.</h2>
+      </div>
+      <p>Not a diagnostician — it doesn't reason about why something failed. Not an auditor — it doesn't produce a list of everything wrong. Not a tour guide — it doesn't narrate a run start to finish. Not a second spec — it never reproduces a node's full source or configuration.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sedulous SubAuto Cartographer</p>
+    <a href="https://github.com/DooceyBoy/sedulous-subauto-cartographer" target="_blank" rel="noreferrer">View the public source repository <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>
