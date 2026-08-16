@@ -39,7 +39,7 @@ This maps a real, private business system, not a public artifact built to be re-
 
 Here's what's true and worth saying plainly anyway: every fact in this map was checked directly against the automation's real settings, not its notes — which, as the Ghost card shows, turned out to be wrong. The exact steps used to check each fact are written out in `reference/card-types-and-collisions.md`, so someone with real access to the workflow (a Sedulous admin) can re-run the same checks and confirm or correct this map. Checked on 2026-08-16 — if the automation has changed since, trust the live automation over this map, per `rules.md`.
 
-This isn't just designed and asserted, either — `receipts/cold-run-transcript.md` is a raw, unedited transcript of a genuinely cold session (no memory of building this folder, no access to the real workflow, only these five files) answering two real questions, one of them not pre-described anywhere in this README. Read it to see the folder actually working, not a description of what it would do.
+This isn't just designed and asserted, either — `receipts/cold-run-transcript.md` is the raw, unedited output of two independent cold sessions (no memory of building this folder, no access to the real workflow, only these five files, and the second blocked from even reading the first's transcript) answering nine real questions between them. Every card in this folder — all seven object/gate cards, the ghost, and the leftover — has been exercised live at least once, not just described. Read it to see the folder actually working.
 
 Nothing sensitive is in this repo: no passwords, no API keys, no internal ID numbers. Every object is called by its plain name only. See `rules.md`'s "No literal internal IDs, ever."
 
@@ -49,4 +49,4 @@ Nothing sensitive is in this repo: no passwords, no API keys, no internal ID num
 - `rules.md` — what counts as a noun and a movement, how live/leftover/ghost is determined (and why names/notes can't be trusted to do it), Hits/Does not hit, the source-citation and ID-redaction rules, and the scope boundary.
 - `examples.md` — the five-section catalog, seven noun/gate cards, one ghost card, one leftover card, and one standalone Hits/Does not hit example.
 - `reference/card-types-and-collisions.md` — the closed set of card types, the walk order, this territory's real naming collisions ("Configuration," "Test"), and the exact verification method used for every claim.
-- `receipts/cold-run-transcript.md` — a raw, unedited transcript of a genuinely cold session using only these five files to answer two real questions.
+- `receipts/cold-run-transcript.md` — raw, unedited output from two independent cold sessions, nine real questions between them, covering every card in the folder.
