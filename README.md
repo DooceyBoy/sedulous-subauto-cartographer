@@ -29,7 +29,7 @@ Drop this folder into a Claude project, then ask a question about the automation
 
 - *"What is the Live-Write Gate?"* → catalog points to Section 04, opens the **Live-Write Gate** card: one choke point (`All Live Write Gates Open?`), true branch reaches every real write, false branch stops at `Dry Run Complete`. Sections 01–03 run regardless of this gate.
 - *"Is the automation actually live right now?"* → opens the **Ghost card**: the workflow's own sticky note and two node names both say disabled/dry-run. `workflow.active` and the actual node `disabled` flags say otherwise — it's live. This is the real, checked answer, not the labeled one.
-- *"Does the test-mode toggle work the same for every lookup?"* → opens the **Leftover card**: no. `Use Test Workforce?` and `Use Test Site Register?` have live wiring; `Use Test Calendar?` — despite identical structure — doesn't. Verified by diffing the full connection graph, not guessed.
+- *"Does the test-mode toggle work the same for every lookup?"* → opens the **Leftover card**: no. `Use Test Workforce?` and `Use Test Site Register?` have live wiring; `Use Test Calendar?` — despite identical structure — doesn't, and it's one of 14 nodes across four dead branches a full reachability trace from the live triggers found. Traced, not guessed.
 
 If the answer you get instead is a walkthrough of the whole automation, or a list of everything that could be improved, or a guess at why something broke, something's wrong — none of those are this tool.
 
@@ -39,7 +39,7 @@ This maps a real, private business system, not a public artifact built to be re-
 
 Here's what's true and worth saying plainly anyway: every fact in this map was checked directly against the automation's real settings, not its notes — which, as the Ghost card shows, turned out to be wrong. The exact steps used to check each fact are written out in `reference/card-types-and-collisions.md`, so someone with real access to the workflow (a Sedulous admin) can re-run the same checks and confirm or correct this map. Checked on 2026-08-16 — if the automation has changed since, trust the live automation over this map, per `rules.md`.
 
-This isn't just designed and asserted, either — `receipts/cold-run-transcript.md` is the raw, unedited output of two independent cold sessions (no memory of building this folder, no access to the real workflow, only these five files, and the second blocked from even reading the first's transcript) answering nine real questions between them. Every card in this folder — all seven object/gate cards, the ghost, and the leftover — has been exercised live at least once, not just described. Read it to see the folder actually working.
+This isn't just designed and asserted, either — `receipts/cold-run-transcript.md` is the raw, unedited output of three independent cold sessions (no memory of building this folder, no access to the real workflow, only these five files, each blocked from reading any earlier session's transcript) answering eleven real questions between them. Every card in this folder — all seven object/gate cards, the ghost, and the leftover — has been exercised live at least once, not just described. One correction is disclosed openly in the receipts file itself: an early check undercounted the Leftover card's real scope, and a follow-up session verified the fix. Read it to see the folder actually working, mistakes included.
 
 Nothing sensitive is in this repo: no passwords, no API keys, no internal ID numbers. Every object is called by its plain name only. See `rules.md`'s "No literal internal IDs, ever."
 
@@ -49,4 +49,4 @@ Nothing sensitive is in this repo: no passwords, no API keys, no internal ID num
 - `rules.md` — what counts as a noun and a movement, how live/leftover/ghost is determined (and why names/notes can't be trusted to do it), Hits/Does not hit, the source-citation and ID-redaction rules, and the scope boundary.
 - `examples.md` — the five-section catalog, seven noun/gate cards, one ghost card, one leftover card, and one standalone Hits/Does not hit example.
 - `reference/card-types-and-collisions.md` — the closed set of card types, the walk order, this territory's real naming collisions ("Configuration," "Test"), and the exact verification method used for every claim.
-- `receipts/cold-run-transcript.md` — raw, unedited output from two independent cold sessions, nine real questions between them, covering every card in the folder.
+- `receipts/cold-run-transcript.md` — raw, unedited output from three independent cold sessions, eleven real questions between them, covering every card in the folder and verifying one open correction.

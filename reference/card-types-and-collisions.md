@@ -33,12 +33,14 @@ A reader asking "what is Configuration" needs to know which of these three they 
 
 Do not answer "is test mode on" as if it's one setting. It isn't, and the honest answer depends on which of the three above is being asked about.
 
+**"Already Processed."** Two nodes, same words, unrelated: `Shift Already Processed?` is real and live — part of the actual idempotency check, fed by `Check Shift Duplicate` (see the Idempotency Key card). `Stop - Already Processed` is a dead end inside one of the Leftover card's unreachable branches — wired, named, and never runs. Don't assume a match on the name means a match on the node.
+
 ## Verification method — so a reader with real access can repeat it
 
 Every claim in `examples.md` was checked this way, against a live export pulled directly from the automation itself, dated 2026-08-16:
 
 - **Live/ghost status** — read `workflow.active` and each candidate node's own `disabled` field directly. Never inferred from a node's name or a sticky note.
-- **Leftover status** — collected every node name in the workflow, then collected every node name that appears as a connection *target* anywhere in `connections.*.main[][].node`. Any non-trigger node in the first set but not the second is unreachable. Checked structural siblings (nodes doing the same kind of job) for contrast wherever one existed.
+- **Leftover status** — a full reachability trace from the automation's three real triggers, walking every outgoing edge in `connections.*.main[][].node`. Anything never reached is unreachable. (A simpler first pass — diffing every node name against every connection *target* — was tried first and undercounted: it catches a node with zero inbound wiring, but misses one that's only wired in from another dead node. The proper trace catches both; see the Leftover card's own account of what that difference found.) Checked structural siblings (nodes doing the same kind of job) for contrast wherever one existed.
 - **Hits / Does not hit** — traced forward through `connections` from the node in question, following each branch to its actual named target, not assumed from the node's apparent purpose or its position in the canvas.
 - **Mechanism claims** (e.g., the SHA-256 fingerprint) — read the actual `parameters.jsCode` of the relevant node and confirmed the described behavior is really there, rather than trusting the node's name or an adjacent sticky note.
 

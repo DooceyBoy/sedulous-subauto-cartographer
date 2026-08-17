@@ -15,7 +15,7 @@ Seven noun/gate cards follow. Kept deliberately, not padded: each covers a diffe
 | **00 – Safety and Status** | The manual self-test entry point and the config/gate checks everything else depends on. See the **Safe-Test Entry Point** card. |
 | **01 – Sent Case Tracking** | Polls Sedulous's own sent mail to open `Awaiting forms` cases before a reply ever arrives — the record exists before the paperwork does. See the **Case** card. |
 | **02 – Returned Forms** | Matches an inbound email's attachments against the two expected form types, stages the originals, converts them to PDF, and extracts labelled text. See the **Form Match** card. |
-| **03 – Deterministic Checks** | Cross-checks the parsed forms against the workforce register, calendar, postcode/date/time validity, and a cached or freshly-computed route — everything that has to be true before a write is trusted. See the **Idempotency Key** and **Railway Week** cards. |
+| **03 – Deterministic Checks** | Cross-checks the parsed forms against the workforce register, postcode/date/time validity, and a cached or freshly-computed route — everything that has to be true before a write is trusted. A calendar-coverage check is wired here too, but it's currently unreachable — see the **Leftover** card. See also the **Idempotency Key** and **Railway Week** cards. |
 | **04 – Controlled Writes** | The only section allowed to touch real Excel/OneDrive data, and only if every gate is open. See the **Live-Write Gate** and **Worker Folder** cards. |
 
 ---
@@ -80,7 +80,7 @@ Seven noun/gate cards follow. Kept deliberately, not padded: each covers a diffe
 
 **What it is.** A canonical OneDrive folder per worker, resolved by `Find Canonical Worker Folder` and created via `Create Canonical Worker Folder` only if it doesn't already exist (`Worker Folder Exists?` / `Use Existing Worker Folder`). Original form attachments are moved into it (`Move Original Forms to Worker Folder`) and the move is read back and verified (`Read Back Filed Worker Folder`, `Verify Filed Original Forms`) rather than assumed to have succeeded.
 
-**Hits.** A successful file-move triggers staging-folder cleanup: `Read Back Case Staging Folder` → `Verify Case Staging Folder Empty` → `Remove Empty Case Staging Folder`, plus a second, separately-verified duplicate-staging-root cleanup pass.
+**Hits.** A successful file-move triggers staging-folder cleanup: `Continue After File Moves` → `Read Back Filed Worker Folder` → `Verify Filed Original Forms` → `Remove Empty Case Staging Folder`. That last node also has a second way in — `Read Back Case Staging Folder` → `Verify Case Staging Folder Empty` — but nothing ever triggers that entry point; see the Leftover card. A separate duplicate-staging-root cleanup pass is wired nearby too, and it's also unreachable end to end, not a second live safeguard — same card.
 
 **Does not hit.** Worker Folder resolution does not touch `Sedulous Cases` directly — the obvious wrong guess is that filing a form also marks the case processed in the same step. It doesn't; `Mark Case Processed` is a separate, later write in the sequence, reached only after the folder filing is read-back-verified.
 
@@ -106,13 +106,19 @@ Seven noun/gate cards follow. Kept deliberately, not padded: each covers a diffe
 
 ---
 
-## Leftover card: four wired, unreachable nodes
+## Leftover card: fourteen wired, unreachable nodes across four dead branches
 
-**What was checked.** Every one of the 152 node names, diffed against every node named as a connection *target* anywhere in `connections` — not a read-through of the canvas, an exhaustive diff.
+**What was checked, and why the first pass undercounted.** The first check diffed every node name against every node named as a connection *target* anywhere in `connections` — that catches a node with *zero* inbound wiring, but it misses a node that has inbound wiring *only from another dead node*. Re-checked properly with a full reachability trace, starting from the automation's three real triggers and walking every outgoing edge: 133 of 147 non-sticky nodes are reachable. **14 are not** — four true orphans, plus ten more nodes that only exist downstream of them.
 
-**What it found.** Four non-trigger nodes never appear as a target anywhere: `Use Test Calendar?`, `Read Back Case Staging Folder`, `Remove Duplicate Case Staging Folder`, `Expand Working Hours Slot Updates`. Each has real, valid outgoing wiring — `Use Test Calendar?` correctly branches to `Use Safe Test Calendar` or `Read Outlook Calendar Window`, exactly like its siblings — but nothing anywhere routes into any of them.
+**The four dead branches, each rooted at one orphan with no inbound wiring at all:**
+1. **Calendar coverage** (5 nodes) — `Use Test Calendar?` → `Read Outlook Calendar Window` / `Use Safe Test Calendar` → `Validate Calendar Coverage` → `Calendar Coverage Passed?`. This one matters beyond itself: `Calendar Coverage Passed?`'s own outputs point at `Derive Shift and Privacy Keys` and `Prepare Review Record` — both real, live nodes — but the only way those are actually reached in practice is through `Unique Workforce Match?`, a completely different path. The calendar check the catalog used to describe as active is wired correctly and would work if triggered; it just never is.
+2. **Case staging read-back** (2 nodes) — `Read Back Case Staging Folder` → `Verify Case Staging Folder Empty`. Rejoins the live graph at `Remove Empty Case Staging Folder`, which the real Worker Folder cleanup path also reaches — just never by this route.
+3. **Duplicate staging root** (5 nodes) — `Remove Duplicate Case Staging Folder` → `Continue After Duplicate Staging Removal` → `Read Back Staging Root After Duplicate` → `Verify Duplicate Staging Removed` → `Stop - Already Processed`. This branch doesn't rejoin anything — `Stop - Already Processed` has no outgoing wiring at all. A genuine dead end, not a detour.
+4. **Working hours blank row** (2 nodes) — `Expand Working Hours Slot Updates` → `Write Working Hours Blank Row`, rejoining live at `Continue After Working Hours Slot Updates`.
 
-**The specific, checkable claim, not a vague one.** `Use Test Calendar?` has two structural siblings doing the identical job for other lookups: `Use Test Workforce?` and `Use Test Site Register?`. Both of those have live, real inbound wiring. `Use Test Calendar?` alone does not. If someone asks this cartographer "does the test/live toggle work the same way for calendar lookups as it does for workforce and site-register lookups," the honest answer is no — the calendar one is currently unreachable, and that's a leftover a reader would otherwise have no way to know about without walking the graph directly.
+**The sharpest, most specific claim, still the lead example.** `Use Test Calendar?` has two structural siblings doing the identical job for other lookups: `Use Test Workforce?` and `Use Test Site Register?`. Both of those have live, real inbound wiring. `Use Test Calendar?` alone does not — so "does the test/live toggle work the same way for every lookup" is genuinely no, not a vague "some things look unused."
+
+**One naming collision this surfaced.** Branch 3 dead-ends at a node called `Stop - Already Processed` — easy to confuse with `Shift Already Processed?`, a completely different, live node in the real idempotency check (fed by `Check Shift Duplicate`, see the Idempotency Key card). Same words, unrelated nodes; one is real, one never runs.
 
 ---
 
